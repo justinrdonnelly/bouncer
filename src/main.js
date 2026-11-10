@@ -46,7 +46,6 @@ export const BouncerApplication = GObject.registerClass(
         #networkState = null;
         #sourceIds = [];
         #connectionIdsSeen = null;
-        #quitting = false;
         #activeConnectionUuids = new Map(); // active-connection object path to UUID
         // Keep prompt state after its window closes until every active path deactivates. This prevents repeated
         // NetworkManager signals from reopening the prompt.
@@ -549,11 +548,6 @@ export const BouncerApplication = GObject.registerClass(
         }
 
         #requestQuit(signal = null) {
-            if (this.#quitting) {
-                console.log('Skipping duplicate attempt to quit');
-                return; // We are already quitting. Trying again will cause problems.
-            }
-            this.#quitting = true;
             if (signal === null)
                 console.log('quitting with no signal!');
             else
