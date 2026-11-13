@@ -52,7 +52,6 @@ export const NetworksBox = GObject.registerClass(
         #defaultZone = null; // This will later be the default zone (eg public).
         #zoneInfoLoaded = false; // This will become true once #allZones and #defaultZone are populated.
         #firewalldBusWatchId = 0;
-        #destroyed = false; // Guard against race condition around closing the window.
         #refreshZoneInfoSequence = 0; // Used to ignore stale refresh results that finish out of order.
         #networkLookupFailures = 0; // Number of saved networks that could not be looked up in NetworkManager.
         #refreshNetworksSequence = 0; // Used to ignore stale refresh results that finish out of order.
@@ -82,9 +81,6 @@ export const NetworksBox = GObject.registerClass(
         }
 
         cleanup() {
-            if (this.#destroyed)
-                return;
-            this.#destroyed = true;
             this.#refreshZoneInfoSequence++; // invalidate any in-flight zone queries
             this.#refreshNetworksSequence++; // invalidate any in-flight network queries
             Gio.bus_unwatch_name(this.#firewalldBusWatchId);
@@ -103,8 +99,6 @@ export const NetworksBox = GObject.registerClass(
         }
 
         #refreshNetworksAndCatch() {
-            if (this.#destroyed)
-                return;
             this.#refreshNetworks().catch((e) => {
                 console.error('Unable to refresh networks list.');
                 console.error(e.message);
@@ -202,8 +196,6 @@ export const NetworksBox = GObject.registerClass(
 
         // Update control sensitivity based on the currently available network and zone information.
         #updateControlSensitivity() {
-            if (this.#destroyed)
-                return;
             const network = this.#getSelectedNetwork();
             const hasNetworks = this.#networks.length > 0;
             const networkActionPending = this.#networkActionsPending > 0;
@@ -226,8 +218,6 @@ export const NetworksBox = GObject.registerClass(
 
         // Update the displayed zone info when the selected connection changes.
         #handleNetworkSelected() {
-            if (this.#destroyed)
-                return;
             const network = this.#getSelectedNetwork();
             if (network === undefined || network === null) {
                 this._currentZone.subtitle = '';
@@ -240,8 +230,6 @@ export const NetworksBox = GObject.registerClass(
         }
 
         #refreshZoneInfoAndCatch() {
-            if (this.#destroyed)
-                return;
             const refreshZoneInfoSequence = ++this.#refreshZoneInfoSequence;
             this.#refreshZoneInfo(refreshZoneInfoSequence).catch((e) => {
                 if (refreshZoneInfoSequence !== this.#refreshZoneInfoSequence)
@@ -269,8 +257,6 @@ export const NetworksBox = GObject.registerClass(
 
         // Explain why the zone-changing controls are disabled.
         #handleZoneInfoUnavailable() {
-            if (this.#destroyed)
-                return;
             this.#refreshZoneInfoSequence++;
             this.#allZones = [];
             this.#defaultZone = null;
@@ -357,8 +343,6 @@ export const NetworksBox = GObject.registerClass(
         }
 
         #showZoneChangeToast(connectionUuid, previousZone, selectedZone) {
-            if (this.#destroyed)
-                return;
             this.#zoneChangeToast?.dismiss();
 
             const toast = new Adw.Toast({
@@ -418,8 +402,6 @@ export const NetworksBox = GObject.registerClass(
                     return;
                 }
 
-                if (this.#destroyed)
-                    return;
                 const toast = new Adw.Toast({
                     // Translators: %s is the NetworkManager connection name.
                     title: _('Network forgotten: %s').format(network.id),
@@ -444,8 +426,6 @@ export const NetworksBox = GObject.registerClass(
         }
 
         #requestErrorToast(title) {
-            if (this.#destroyed)
-                return;
             this.emit('toast-requested', new Adw.Toast({
                 title,
                 priority: Adw.ToastPriority.HIGH,
