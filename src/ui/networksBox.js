@@ -52,7 +52,6 @@ export const NetworksBox = GObject.registerClass(
         #defaultZone = null; // This will later be the default zone (eg public).
         #zoneInfoLoaded = false; // This will become true once #allZones and #defaultZone are populated.
         #firewalldBusWatchId = 0;
-        #refreshZoneInfoSequence = 0; // Used to ignore stale refresh results that finish out of order.
         #networkLookupFailures = 0; // Number of saved networks that could not be looked up in NetworkManager.
         #refreshNetworksSequence = 0; // Used to ignore stale refresh results that finish out of order.
         #networkActionQueue = Promise.resolve(); // Tail of the network action queue.
@@ -81,7 +80,6 @@ export const NetworksBox = GObject.registerClass(
         }
 
         cleanup() {
-            this.#refreshZoneInfoSequence++; // invalidate any in-flight zone queries
             this.#refreshNetworksSequence++; // invalidate any in-flight network queries
             Gio.bus_unwatch_name(this.#firewalldBusWatchId);
             this.#firewalldBusWatchId = 0;
@@ -230,10 +228,7 @@ export const NetworksBox = GObject.registerClass(
         }
 
         #refreshZoneInfoAndCatch() {
-            const refreshZoneInfoSequence = ++this.#refreshZoneInfoSequence;
-            this.#refreshZoneInfo(refreshZoneInfoSequence).catch((e) => {
-                if (refreshZoneInfoSequence !== this.#refreshZoneInfoSequence)
-                    return;
+            this.#refreshZoneInfo().catch((e) => {
                 console.error('Unable to get firewall zone information.');
                 console.error(e.message);
                 this.#handleZoneInfoUnavailable();
@@ -241,11 +236,9 @@ export const NetworksBox = GObject.registerClass(
         }
 
         // Populate zone info variables and use them to update the zone dropdown.
-        async #refreshZoneInfo(refreshZoneInfoSequence) {
+        async #refreshZoneInfo() {
             const [allZones, defaultZone] =
                 await Promise.all([ZoneInfo.getZones(), ZoneInfo.getDefaultZone()]);
-            if (refreshZoneInfoSequence !== this.#refreshZoneInfoSequence)
-                return;
 
             this.#allZones = allZones;
             this.#defaultZone = defaultZone;
@@ -257,7 +250,6 @@ export const NetworksBox = GObject.registerClass(
 
         // Explain why the zone-changing controls are disabled.
         #handleZoneInfoUnavailable() {
-            this.#refreshZoneInfoSequence++;
             this.#allZones = [];
             this.#defaultZone = null;
             this.#zoneInfoLoaded = false;
