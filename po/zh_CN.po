@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bouncer 48\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 15:54+0000\n"
+"POT-Creation-Date: 2026-12-15 22:26+0000\n"
 "PO-Revision-Date: 2025-07-09 19:10-0400\n"
 "Last-Translator: Ariel Wang <ariel@netc.fr>\n"
 "Language-Team: \n"
@@ -447,43 +447,43 @@ msgstr ""
 "无法确定您是否有权限更改 NetworkManager 中的连接区域。Bouncer 可能无法正常运"
 "行。请查看日志以获取更多信息。"
 
-#: src/main.js:68
+#: src/main.js:67
 msgid "Monitor Wi-Fi connections in the background"
 msgstr ""
 
-#: src/main.js:137
+#: src/main.js:136
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: src/main.js:138
+#: src/main.js:137
 msgid ""
 "An unknown error occurred. Bouncer may not function correctly. Please see "
 "logs for more information."
 msgstr ""
 "发生了一个未知错误。Bouncer 可能无法正常运行。请查看日志以获取更多信息。"
 
-#: src/main.js:210
+#: src/main.js:209
 msgid "Can't find previously seen connections"
 msgstr "找不到之前见过的连接"
 
-#: src/main.js:211
+#: src/main.js:210
 msgid ""
 "There was a problem determining which connections have already been seen. "
 "Please see logs for more information."
 msgstr "确定哪些连接已经被看到时出现了问题。请查看日志以获取更多信息。"
 
-#: src/main.js:236
+#: src/main.js:235
 msgid "Can't determine network state"
 msgstr "无法确定网络状态"
 
-#: src/main.js:237
+#: src/main.js:236
 msgid ""
 "There was a problem tracking network connection changes. Please see logs for "
 "more information."
 msgstr "跟踪网络连接变化时出现了问题。请查看日志以获取更多信息。"
 
 #. details
-#: src/main.js:259
+#: src/main.js:258
 msgid ""
 "Bouncer is an application to help you choose the correct firewall zone for "
 "wireless connections. When you connect to a new network, Bouncer will open a "
@@ -497,21 +497,21 @@ msgstr ""
 
 #. Translators: Replace 'translator-credits' with your name/username, and optionally an email or
 #. URL.
-#: src/main.js:271
+#: src/main.js:270
 msgid "translator-credits"
 msgstr "Ariel Wang <ariel@netc.fr>"
 
 #. Translators: %s is the error message explaining why Bouncer is shutting down.
-#: src/main.js:302
+#: src/main.js:301
 #, javascript-format
 msgid "%s Bouncer is shutting down. You will need to restart manually."
 msgstr "%s Bouncer 正在关闭。您需要手动重启。"
 
-#: src/main.js:316
+#: src/main.js:315
 msgid "First run setup complete!"
 msgstr "首次运行设置完成！"
 
-#: src/main.js:317
+#: src/main.js:316
 msgid ""
 "Your system is correctly configured for Bouncer. Bouncer will autostart on "
 "each login and will open when you connect to a new Wi-Fi network."
@@ -519,31 +519,31 @@ msgstr ""
 "您的系统已正确配置为使用 Bouncer。Bouncer 将在每次登录时自动启动，并在您连接"
 "到新的 Wi-Fi 网络时打开。"
 
-#: src/main.js:351
+#: src/main.js:350
 msgid "Can't prompt for firewall zone"
 msgstr "无法提示选择防火墙区域"
 
-#: src/main.js:352
+#: src/main.js:351
 msgid ""
 "There was a problem getting information to prompt for the firewall zone. "
 "Please see logs for more information."
 msgstr "获取提示选择防火墙区域的信息时出现了问题。请查看日志以获取更多信息。"
 
-#: src/main.js:502
+#: src/main.js:501
 msgid "Can't set firewall zone for connection"
 msgstr "无法为连接设置防火墙区域"
 
-#: src/main.js:503
+#: src/main.js:502
 msgid ""
 "There was a problem setting the firewall zone for the connection. Please see "
 "logs for more information."
 msgstr "为连接设置防火墙区域时出现了问题。请查看日志以获取更多信息。"
 
-#: src/main.js:518
+#: src/main.js:517
 msgid "Can't save connection to seen connections"
 msgstr "无法将连接保存到已见过的连接列表"
 
-#: src/main.js:519
+#: src/main.js:518
 msgid ""
 "The zone has been set for the connection, but there was a problem saving the "
 "updated list of seen connections to disk. Once you restart Bouncer, you will "
@@ -555,14 +555,14 @@ msgstr ""
 "息。"
 
 #. Translators: %s is the NetworkManager connection name.
-#: src/main.js:530
+#: src/main.js:529
 #, javascript-format
 msgid "Firewall zone set for connection: %s"
 msgstr "为连接设置的防火墙区域：%s"
 
 #. this is the default zone
 #. Translators: %s is the name of the current default firewall zone.
-#: src/main.js:533
+#: src/main.js:532
 #, javascript-format
 msgid ""
 "Firewall zone for this connection has been set to the default zone "
@@ -573,7 +573,7 @@ msgstr ""
 "火墙区域将自动更改为默认区域。"
 
 #. Translators: %1$s is the firewall zone name, used twice in this message.
-#: src/main.js:539
+#: src/main.js:538
 #, javascript-format
 msgid ""
 "Firewall zone for this connection has been set to %1$s. Whenever you connect "
@@ -808,44 +808,44 @@ msgstr ""
 "\n"
 "您可以在 <a href=\"%4$s\">这里</a> 阅读更多关于 Bouncer 的信息。"
 
-#: src/ui/networksBox.js:278
+#: src/ui/networksBox.js:256
 #, fuzzy
 msgid "Firewall zone information could not be loaded."
 msgstr "此连接的防火墙区域已设置为 "
 
-#: src/ui/networksBox.js:343
+#: src/ui/networksBox.js:321
 msgid "Zone could not be changed"
 msgstr ""
 
 #. Translators: %s is the name of a firewall zone.
-#: src/ui/networksBox.js:366
+#: src/ui/networksBox.js:342
 #, javascript-format
 msgid "Zone changed to %s"
 msgstr ""
 
-#: src/ui/networksBox.js:367 src/ui/networksBox.js:426
+#: src/ui/networksBox.js:343 src/ui/networksBox.js:400
 msgid "_Undo"
 msgstr ""
 
-#: src/ui/networksBox.js:390
+#: src/ui/networksBox.js:366
 msgid "Unable to undo because the zone changed again"
 msgstr ""
 
-#: src/ui/networksBox.js:399
+#: src/ui/networksBox.js:375
 msgid "Zone change could not be undone"
 msgstr ""
 
-#: src/ui/networksBox.js:417
+#: src/ui/networksBox.js:393
 msgid "Network could not be forgotten"
 msgstr ""
 
 #. Translators: %s is the NetworkManager connection name.
-#: src/ui/networksBox.js:425
+#: src/ui/networksBox.js:399
 #, javascript-format
 msgid "Network forgotten: %s"
 msgstr ""
 
-#: src/ui/networksBox.js:442
+#: src/ui/networksBox.js:416
 msgid "Network could not be restored"
 msgstr ""
 

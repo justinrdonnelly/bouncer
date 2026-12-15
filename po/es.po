@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bouncer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 15:54+0000\n"
+"POT-Creation-Date: 2026-12-15 22:26+0000\n"
 "PO-Revision-Date: 2026-08-01 20:09-0006\n"
 "Last-Translator: GUILLERMO THEMSEL <themselg@tuta.io>\n"
 "Language-Team: \n"
@@ -462,15 +462,15 @@ msgstr ""
 "en NetworkManager. Es posible que Bouncer no funcione correctamente. "
 "Consulta los registros para más información."
 
-#: src/main.js:68
+#: src/main.js:67
 msgid "Monitor Wi-Fi connections in the background"
 msgstr "Monitorear las conexiones Wi-Fi en segundo plano"
 
-#: src/main.js:137
+#: src/main.js:136
 msgid "Unknown error"
 msgstr "Error desconocido"
 
-#: src/main.js:138
+#: src/main.js:137
 msgid ""
 "An unknown error occurred. Bouncer may not function correctly. Please see "
 "logs for more information."
@@ -478,11 +478,11 @@ msgstr ""
 "Ocurrió un error desconocido. Es posible que Bouncer no funcione "
 "correctamente. Consulta los registros para más información."
 
-#: src/main.js:210
+#: src/main.js:209
 msgid "Can't find previously seen connections"
 msgstr "No se pueden encontrar las conexiones vistas anteriormente"
 
-#: src/main.js:211
+#: src/main.js:210
 msgid ""
 "There was a problem determining which connections have already been seen. "
 "Please see logs for more information."
@@ -490,11 +490,11 @@ msgstr ""
 "Hubo un problema al determinar qué conexiones ya se habían visto. Consulta "
 "los registros para más información."
 
-#: src/main.js:236
+#: src/main.js:235
 msgid "Can't determine network state"
 msgstr "No se puede determinar el estado de la red"
 
-#: src/main.js:237
+#: src/main.js:236
 msgid ""
 "There was a problem tracking network connection changes. Please see logs for "
 "more information."
@@ -503,7 +503,7 @@ msgstr ""
 "los registros para más información."
 
 #. details
-#: src/main.js:259
+#: src/main.js:258
 msgid ""
 "Bouncer is an application to help you choose the correct firewall zone for "
 "wireless connections. When you connect to a new network, Bouncer will open a "
@@ -519,21 +519,21 @@ msgstr ""
 
 #. Translators: Replace 'translator-credits' with your name/username, and optionally an email or
 #. URL.
-#: src/main.js:271
+#: src/main.js:270
 msgid "translator-credits"
 msgstr "Guillermo Themsel <themselg@tuta.io>"
 
 #. Translators: %s is the error message explaining why Bouncer is shutting down.
-#: src/main.js:302
+#: src/main.js:301
 #, javascript-format
 msgid "%s Bouncer is shutting down. You will need to restart manually."
 msgstr "%s Bouncer se está cerrando. Deberás reiniciarlo manualmente."
 
-#: src/main.js:316
+#: src/main.js:315
 msgid "First run setup complete!"
 msgstr "¡Configuración inicial completa!"
 
-#: src/main.js:317
+#: src/main.js:316
 msgid ""
 "Your system is correctly configured for Bouncer. Bouncer will autostart on "
 "each login and will open when you connect to a new Wi-Fi network."
@@ -542,11 +542,11 @@ msgstr ""
 "automáticamente en cada inicio de sesión y se abrirá cuando te conectes a "
 "una red Wi-Fi nueva."
 
-#: src/main.js:351
+#: src/main.js:350
 msgid "Can't prompt for firewall zone"
 msgstr "No se puede solicitar la zona de cortafuegos"
 
-#: src/main.js:352
+#: src/main.js:351
 msgid ""
 "There was a problem getting information to prompt for the firewall zone. "
 "Please see logs for more information."
@@ -554,11 +554,11 @@ msgstr ""
 "Hubo un problema al obtener la información para solicitar la zona de "
 "cortafuegos. Consulta los registros para más información."
 
-#: src/main.js:502
+#: src/main.js:501
 msgid "Can't set firewall zone for connection"
 msgstr "No se puede establecer la zona de cortafuegos para la conexión"
 
-#: src/main.js:503
+#: src/main.js:502
 msgid ""
 "There was a problem setting the firewall zone for the connection. Please see "
 "logs for more information."
@@ -566,11 +566,11 @@ msgstr ""
 "Hubo un problema al establecer la zona de cortafuegos para la conexión. "
 "Consulta los registros para más información."
 
-#: src/main.js:518
+#: src/main.js:517
 msgid "Can't save connection to seen connections"
 msgstr "No se puede guardar la conexión en las conexiones vistas"
 
-#: src/main.js:519
+#: src/main.js:518
 msgid ""
 "The zone has been set for the connection, but there was a problem saving the "
 "updated list of seen connections to disk. Once you restart Bouncer, you will "
@@ -583,14 +583,14 @@ msgstr ""
 "Consulta los registros para más información."
 
 #. Translators: %s is the NetworkManager connection name.
-#: src/main.js:530
+#: src/main.js:529
 #, javascript-format
 msgid "Firewall zone set for connection: %s"
 msgstr "Zona de cortafuegos establecida para la conexión: %s"
 
 #. this is the default zone
 #. Translators: %s is the name of the current default firewall zone.
-#: src/main.js:533
+#: src/main.js:532
 #, javascript-format
 msgid ""
 "Firewall zone for this connection has been set to the default zone "
@@ -603,7 +603,7 @@ msgstr ""
 "predeterminada."
 
 #. Translators: %1$s is the firewall zone name, used twice in this message.
-#: src/main.js:539
+#: src/main.js:538
 #, javascript-format
 msgid ""
 "Firewall zone for this connection has been set to %1$s. Whenever you connect "
@@ -855,43 +855,43 @@ msgstr ""
 "\n"
 "Puedes leer más sobre Bouncer <a href=\"%4$s\">aquí</a>."
 
-#: src/ui/networksBox.js:278
+#: src/ui/networksBox.js:256
 msgid "Firewall zone information could not be loaded."
 msgstr "No se pudo cargar la información de la zona de cortafuegos."
 
-#: src/ui/networksBox.js:343
+#: src/ui/networksBox.js:321
 msgid "Zone could not be changed"
 msgstr "No se pudo cambiar la zona"
 
 #. Translators: %s is the name of a firewall zone.
-#: src/ui/networksBox.js:366
+#: src/ui/networksBox.js:342
 #, javascript-format
 msgid "Zone changed to %s"
 msgstr "Zona cambiada a %s"
 
-#: src/ui/networksBox.js:367 src/ui/networksBox.js:426
+#: src/ui/networksBox.js:343 src/ui/networksBox.js:400
 msgid "_Undo"
 msgstr "_Deshacer"
 
-#: src/ui/networksBox.js:390
+#: src/ui/networksBox.js:366
 msgid "Unable to undo because the zone changed again"
 msgstr "No se puede deshacer porque la zona volvió a cambiar"
 
-#: src/ui/networksBox.js:399
+#: src/ui/networksBox.js:375
 msgid "Zone change could not be undone"
 msgstr "No se pudo deshacer el cambio de zona"
 
-#: src/ui/networksBox.js:417
+#: src/ui/networksBox.js:393
 msgid "Network could not be forgotten"
 msgstr "No se pudo olvidar la red"
 
 #. Translators: %s is the NetworkManager connection name.
-#: src/ui/networksBox.js:425
+#: src/ui/networksBox.js:399
 #, javascript-format
 msgid "Network forgotten: %s"
 msgstr "Red olvidada: %s"
 
-#: src/ui/networksBox.js:442
+#: src/ui/networksBox.js:416
 msgid "Network could not be restored"
 msgstr "No se pudo restaurar la red"
 
