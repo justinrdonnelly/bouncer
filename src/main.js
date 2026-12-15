@@ -46,13 +46,13 @@ export const BouncerApplication = GObject.registerClass(
         #networkState = null;
         #sourceIds = [];
         #connectionIdsSeen = null;
-        #quitting = false;
         #activeConnectionUuids = new Map(); // active-connection object path to UUID
         // Keep prompt state after its window closes until every active path deactivates. This prevents repeated
         // NetworkManager signals from reopening the prompt.
         #chooseZonePrompts = new Map(); // UUID to prompt state
         #dependencyCheck = null
         #dashboardWindow = null
+        #dashboardLaunching = false;
 
         constructor() {
             super({
@@ -109,9 +109,13 @@ export const BouncerApplication = GObject.registerClass(
             super.vfunc_shutdown();
         }
 
-        // eslint-disable-next-line no-unused-vars
-        #handleDashboardWindowDestroyed(emittingObject) {
-            this.#dashboardWindow = null;
+        vfunc_window_removed(window) {
+            // Closing drops GTK's window reference before retained widgets emit destroy.
+            if (window === this.#dashboardWindow) {
+                this.#dashboardWindow = null;
+                window.cleanup();
+            }
+            super.vfunc_window_removed(window);
         }
 
         #instantiateDependencyCheck() {
@@ -142,6 +146,10 @@ export const BouncerApplication = GObject.registerClass(
                 this.#dashboardWindow.present();
                 return;
             }
+            if (this.#dashboardLaunching)
+                return;
+            // Reserve dashboard creation before initialization yields to another activation.
+            this.#dashboardLaunching = true;
             // If we `await` anything without either showing the window or `hold`ing, the application will exit. We'll
             // call `hold` until we show the window, then we'll call `release`.
             this.hold();
@@ -161,9 +169,9 @@ export const BouncerApplication = GObject.registerClass(
                 dependencyBox.connect('monitor-network', this.monitorNetworkAndCatch.bind(this));
                 // If networksBox is null, the normal 'Networks' tab contents will be replaced with an error page.
                 this.#dashboardWindow = new Dashboard(this, dependencyBox, networksBox);
-                this.#dashboardWindow.connect('destroy', this.#handleDashboardWindowDestroyed.bind(this));
                 this.#dashboardWindow.present();
             } finally {
+                this.#dashboardLaunching = false;
                 this.release();
             }
 
@@ -205,6 +213,8 @@ export const BouncerApplication = GObject.registerClass(
                 // clean up
                 this.release();
                 this.#monitoring = false;
+                this.#dashboardWindow?.dependencyBox.resetMonitoring();
+                return;
             }
 
             try {
@@ -230,6 +240,7 @@ export const BouncerApplication = GObject.registerClass(
                 this.#networkState = null
                 this.release();
                 this.#monitoring = false;
+                this.#dashboardWindow?.dependencyBox.resetMonitoring();
             }
         } // end monitorNetwork
 
@@ -285,8 +296,10 @@ export const BouncerApplication = GObject.registerClass(
         }
 
         #handleError(fatal, id, title, message) {
-            if (fatal)
-                message += _(' Bouncer is shutting down. You will need to restart manually.');
+            if (fatal) {
+                // Translators: %s is the error message explaining why Bouncer is shutting down.
+                message = _('%s Bouncer is shutting down. You will need to restart manually.').format(message);
+            }
             const notification = new Gio.Notification();
             notification.set_title(title);
             notification.set_body(message);
@@ -476,34 +489,9 @@ export const BouncerApplication = GObject.registerClass(
         ) {
             console.log(`For connection ID ${connectionUuid} (${connectionName}), setting zone to ` +
                 `${zone ?? defaultZoneLabel}`);
-            // Update the in-memory representation of seen connections before updating the zone. If the connection ID
-            // hasn't been added to the list of seen connections when the zone is changed, the window will open again!
-            // But don't sync to disk until after the zone for the connection is set. That way, if there's an error in
-            // setting the zone, the connection ID won't be added to the file.
-
-            // Update the in-memory representation of seen connections
-            try {
-                this.#connectionIdsSeen.addConnectionIdToSeen(connectionUuid);
-            } catch (e) {
-                console.error('Error adding connection to seen connections. Not attempting to set zone for the ' +
-                    'connection.');
-                console.error(e.message);
-                this.#handleError(
-                    false,
-                    'main-connection-id-save',
-                    _('Can\'t add connection to seen connections'),
-                    _('There was a problem adding the connection to the list of seen connections. The firewall zone ' +
-                        'will not be set for this connection. Please see logs for more information.')
-                );
-                return; // this is not fatal, but we will not continue with this attempt to set the zone
-            }
-
-            // Set the zone for the connection
+            // Set the zone before marking the connection as seen so failed updates can be prompted for again.
             try {
                 await ZoneForConnection.setZone(activeConnectionSettings, zone);
-                // The connection-ids-seen notification was emitted before NetworkManager's settings were updated.
-                // Notify again so consumers refresh using the newly selected zone.
-                this.#connectionIdsSeen.notify('connection-ids-seen');
             } catch (e) {
                 console.error('Error setting zone for connection.');
                 console.error(e.message);
@@ -517,9 +505,9 @@ export const BouncerApplication = GObject.registerClass(
                 return; // this is not fatal, but we will not continue with this attempt to set the zone
             }
 
-            // Save the the in-memory representation of seen connections to disk
+            // Record and save the connection as one queued operation.
             try {
-                await this.#connectionIdsSeen.save();
+                await this.#connectionIdsSeen.addConnectionIdToSeen(connectionUuid);
             } catch (e) {
                 console.error('Error saving connection to seen connections.');
                 console.error(e.message);
@@ -537,17 +525,21 @@ export const BouncerApplication = GObject.registerClass(
             // Everything worked. Generate a notification indicating what's happened.
             try {
                 const notification = new Gio.Notification();
-                notification.set_title(_('Firewall zone set for connection: ') + connectionName);
-                if (zone === null) // this is the default zone
+                // Translators: %s is the NetworkManager connection name.
+                notification.set_title(_('Firewall zone set for connection: %s').format(connectionName));
+                if (zone === null) { // this is the default zone
+                    // Translators: %s is the name of the current default firewall zone.
                     notification.set_body(_('Firewall zone for this connection has been set to the default zone ' +
-                        '(currently ') + defaultZone + _('). Whenever you connect to this network in the future, the ' +
-                        'firewall zone will automatically be changed to the default zone.')
+                        '(currently %s). Whenever you connect to this network in the future, the firewall zone ' +
+                        'will automatically be changed to the default zone.').format(defaultZone)
                     );
-                else
-                    notification.set_body(_('Firewall zone for this connection has been set to ') + zone + _('. ' +
+                } else {
+                    // Translators: %1$s is the firewall zone name, used twice in this message.
+                    notification.set_body(_('Firewall zone for this connection has been set to %1$s. ' +
                         'Whenever you connect to this network in the future, the firewall zone will automatically ' +
-                        'be changed to ') + zone + _('.')
+                        'be changed to %1$s.').format(zone)
                     );
+                }
                 this.send_notification(`main-zone-chosen-${connectionUuid}`, notification);
             } catch (e) {
                 console.error('Error generating notification setting about the zone for connection.');
@@ -556,11 +548,6 @@ export const BouncerApplication = GObject.registerClass(
         }
 
         #requestQuit(signal = null) {
-            if (this.#quitting) {
-                console.log('Skipping duplicate attempt to quit');
-                return; // We are already quitting. Trying again will cause problems.
-            }
-            this.#quitting = true;
             if (signal === null)
                 console.log('quitting with no signal!');
             else

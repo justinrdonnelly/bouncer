@@ -32,7 +32,7 @@
     </ol>
   </description>
   <launchable type="desktop-id">@APP_ID@.desktop</launchable>
-  <translation type="gettext">@APP_ID@</translation>
+  <translation type="gettext">bouncer</translation>
   <content_rating type="oars-1.1"/>
   <url type="homepage">https://github.com/justinrdonnelly/bouncer</url>
   <url type="bugtracker">https://github.com/justinrdonnelly/bouncer/issues</url>
@@ -56,6 +56,24 @@
     <color type="primary" scheme_preference="dark">#9586b9</color>
   </branding>
   <releases>
+    <release version="51.1.0" date="2026-12-15">
+      <description>
+        <ul>
+          <li>Display network names containing special characters correctly</li>
+          <li>Keep prompting for networks whose firewall zone could not be set</li>
+          <li>Change the correct network's firewall zone after NetworkManager restarts</li>
+          <li>Allow the dashboard to reopen after it is closed while monitoring</li>
+          <li>Avoid increasing memory use when reopening the dashboard</li>
+          <li>Keep remembered networks consistent when saving changes at the same time</li>
+          <li>Stop monitoring startup and reset dashboard status if remembered networks cannot be loaded</li>
+          <li>Prevent duplicate dashboards when opening Bouncer repeatedly during startup</li>
+          <li>Keep startup and monitoring unavailable when required firewalld queries fail</li>
+          <li>Avoid duplicate firewall zones in zone selection lists</li>
+          <li>Report supported languages correctly in software catalogs</li>
+          <li>Allow firewall zone and error notifications to be translated as complete messages</li>
+        </ul>
+      </description>
+    </release>
     <release version="51.0.0" date="2026-10-11">
       <description>
         <ul>

@@ -45,14 +45,13 @@ export const NetworksBox = GObject.registerClass(
     // eslint-disable-next-line no-shadow
     class NetworksBox extends Gtk.Box {
         #connectionIdsSeen; // ConnectionIdsSeen instance.
+        #connectionIdsSeenBinding = null;
         #connectionUuidsSeen = []; // Local copy of the bound connection UUIDs.
-        #networks = []; // Array of objects containing uuid, id, objectPath, zone.
+        #networks = []; // Array of objects containing uuid, id, zone.
         #allZones = []; // Array of zones from firewalld.
         #defaultZone = null; // This will later be the default zone (eg public).
         #zoneInfoLoaded = false; // This will become true once #allZones and #defaultZone are populated.
-        #firewalldBusWatchId;
-        #destroyed = false; // Guard against race condition around closing the window.
-        #refreshZoneInfoSequence = 0; // Used to ignore stale refresh results that finish out of order.
+        #firewalldBusWatchId = 0;
         #networkLookupFailures = 0; // Number of saved networks that could not be looked up in NetworkManager.
         #refreshNetworksSequence = 0; // Used to ignore stale refresh results that finish out of order.
         #networkActionQueue = Promise.resolve(); // Tail of the network action queue.
@@ -65,7 +64,7 @@ export const NetworksBox = GObject.registerClass(
             this._comboRow.connect('notify::selected', this.#handleNetworkSelected.bind(this));
             this._zoneDropDown.connect('notify::selected', this.#handleZoneSelectionChanged.bind(this));
             // SYNC_CREATE initializes connectionIdsSeen through the setter below.
-            connectionIdsSeen.bind_property(
+            this.#connectionIdsSeenBinding = connectionIdsSeen.bind_property(
                 'connection-ids-seen',
                 this,
                 'connection-ids-seen',
@@ -78,11 +77,16 @@ export const NetworksBox = GObject.registerClass(
                 () => this.#refreshZoneInfoAndCatch(),
                 () => this.#handleZoneInfoUnavailable()
             );
-            this.connect('destroy', () => {
-                this.#destroyed = true;
-                this.#refreshZoneInfoSequence++; // invalidate any in-flight zone queries
-                Gio.bus_unwatch_name(this.#firewalldBusWatchId);
-            });
+        }
+
+        cleanup() {
+            this.#refreshNetworksSequence++; // invalidate any in-flight network queries
+            Gio.bus_unwatch_name(this.#firewalldBusWatchId);
+            this.#firewalldBusWatchId = 0;
+            this.#connectionIdsSeenBinding.unbind();
+            this.#connectionIdsSeenBinding = null;
+            this.#zoneChangeToast?.dismiss();
+            this.#zoneChangeToast = null;
         }
 
         // setter for the bound connection-ids-seen property
@@ -112,7 +116,7 @@ export const NetworksBox = GObject.registerClass(
             // Look up connection IDs and zones for all the networks.
             const networkResults = await Promise.allSettled(
                 connectionUuids.map(async (uuid) => {
-                    const { objectPath, settings } = await getNetworkManagerConnectionByUuid(uuid);
+                    const { settings } = await getNetworkManagerConnectionByUuid(uuid);
                     const connection = settings.connection;
                     const id = connection?.id;
                     if (!id) {
@@ -122,7 +126,6 @@ export const NetworksBox = GObject.registerClass(
                     return {
                         uuid,
                         id,
-                        objectPath,
                         zone: connection?.zone ?? null,
                     };
                 })
@@ -225,12 +228,7 @@ export const NetworksBox = GObject.registerClass(
         }
 
         #refreshZoneInfoAndCatch() {
-            if (this.#destroyed)
-                return;
-            const refreshZoneInfoSequence = ++this.#refreshZoneInfoSequence;
-            this.#refreshZoneInfo(refreshZoneInfoSequence).catch((e) => {
-                if (refreshZoneInfoSequence !== this.#refreshZoneInfoSequence)
-                    return;
+            this.#refreshZoneInfo().catch((e) => {
                 console.error('Unable to get firewall zone information.');
                 console.error(e.message);
                 this.#handleZoneInfoUnavailable();
@@ -238,11 +236,9 @@ export const NetworksBox = GObject.registerClass(
         }
 
         // Populate zone info variables and use them to update the zone dropdown.
-        async #refreshZoneInfo(refreshZoneInfoSequence) {
+        async #refreshZoneInfo() {
             const [allZones, defaultZone] =
                 await Promise.all([ZoneInfo.getZones(), ZoneInfo.getDefaultZone()]);
-            if (refreshZoneInfoSequence !== this.#refreshZoneInfoSequence)
-                return;
 
             this.#allZones = allZones;
             this.#defaultZone = defaultZone;
@@ -254,9 +250,6 @@ export const NetworksBox = GObject.registerClass(
 
         // Explain why the zone-changing controls are disabled.
         #handleZoneInfoUnavailable() {
-            if (this.#destroyed)
-                return;
-            this.#refreshZoneInfoSequence++;
             this.#allZones = [];
             this.#defaultZone = null;
             this.#zoneInfoLoaded = false;
@@ -318,7 +311,9 @@ export const NetworksBox = GObject.registerClass(
 
             await this.#queueNetworkAction(async () => {
                 try {
-                    await ZoneForConnection.setZone(network.objectPath, selectedZone);
+                    // NetworkManager may have restarted and reassigned object paths since the list was loaded.
+                    const { objectPath } = await getNetworkManagerConnectionByUuid(network.uuid);
+                    await ZoneForConnection.setZone(objectPath, selectedZone);
                 } catch (e) {
                     console.error(`Unable to set zone for NetworkManager connection ${network.uuid}.`);
                     console.error(e.message);

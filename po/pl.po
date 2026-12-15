@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bouncer 49.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 15:12+0000\n"
+"POT-Creation-Date: 2026-12-15 22:26+0000\n"
 "PO-Revision-Date: 2026-02-26 23:36+0100\n"
 "Last-Translator: Dawid Kulas <https://github.com/dawkagaming>\n"
 "Language-Team: \n"
@@ -139,155 +139,211 @@ msgid "Bouncer dashboard showing network and zone information"
 msgstr "Dashboard Bouncer'a pokazujący status konfiguracji"
 
 #: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:62
+msgid "Display network names containing special characters correctly"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:63
+msgid "Keep prompting for networks whose firewall zone could not be set"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:64
+msgid ""
+"Change the correct network's firewall zone after NetworkManager restarts"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:65
+msgid "Allow the dashboard to reopen after it is closed while monitoring"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:66
+msgid "Avoid increasing memory use when reopening the dashboard"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:67
+msgid ""
+"Keep remembered networks consistent when saving changes at the same time"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:68
+msgid ""
+"Stop monitoring startup and reset dashboard status if remembered networks "
+"cannot be loaded"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:69
+msgid ""
+"Prevent duplicate dashboards when opening Bouncer repeatedly during startup"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:70
+msgid ""
+"Keep startup and monitoring unavailable when required firewalld queries fail"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:71
+msgid "Avoid duplicate firewall zones in zone selection lists"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:72
+msgid "Report supported languages correctly in software catalogs"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:73
+msgid ""
+"Allow firewall zone and error notifications to be translated as complete "
+"messages"
+msgstr ""
+
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:80
 #, fuzzy
 msgid "Use GNOME 51"
 msgstr "Użycie środowiska uruchomieniowego GNOME 49"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:63
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:81
 msgid "Improve dashboard navigation in narrow windows"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:70
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:88
 msgid "UI/UX enhancements"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:71
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:89
 msgid "Clean up dashboard dependency tab"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:72
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:90
 msgid "Prompt for multiple new networks at the same time"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:73
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:91
 #, fuzzy
 msgid "Added Spanish translations"
 msgstr "Dodano holenderskie tłumaczenie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:74
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:87
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:92
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:105
 #, fuzzy
 msgid "Update Occitan translations"
 msgstr "Dodano oksytańskie tłumaczenie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:75
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:93
 #, fuzzy
 msgid "Update Danish translations"
 msgstr "Dodano holenderskie tłumaczenie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:76
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:94
 msgid "Update JavaScript development tooling"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:83
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:101
 #, fuzzy
 msgid "Include a networks tab on the dashboard"
 msgstr "Dodano dashboard"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:84
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:102
 msgid "UI cleanup"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:85
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:103
 msgid "Improve accessibility for dependency item status"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:86
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:104
 #, fuzzy
 msgid "Track connections by NetworkManager UUID"
 msgstr "Nie można znaleźć NetworkManager'a"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:88
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:106
 #, fuzzy
 msgid "Update Italian translations"
 msgstr "Dodano rosyjskie tłumaczanie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:89
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:107
 #, fuzzy
 msgid "Include Danish translations"
 msgstr "Dodano holenderskie tłumaczenie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:96
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:114
 msgid "Correctly show autostart status on dashboard"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:97
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:115
 #, fuzzy
 msgid "Include Italian translation"
 msgstr "Dodano rosyjskie tłumaczanie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:98
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:116
 msgid "Track connection IDs seen per machine"
 msgstr ""
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:99
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:117
 #, fuzzy
 msgid "Include Polish translation"
 msgstr "Dodano holenderskie tłumaczenie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:100
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:118
 #, fuzzy
 msgid "Use GNOME 50 runtime"
 msgstr "Użycie środowiska uruchomieniowego GNOME 49"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:101
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:119
 #, fuzzy
 msgid "Handle NetworkManager restarts"
 msgstr "Nie można znaleźć NetworkManager'a"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:108
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:126
 msgid "Include dashboard"
 msgstr "Dodano dashboard"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:115
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:133
 msgid "Include additional desktop categories"
 msgstr "Dodano dodatkowe kategorie aplikacji"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:116
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:134
 msgid "Support command line arguments"
 msgstr "Wsparcie dla argumentów CLI"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:123
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:141
 msgid "Added Russian translation"
 msgstr "Dodano rosyjskie tłumaczanie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:124
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:142
 msgid "Fixed metainfo formatting"
 msgstr "Naprawiono formatowanie metadanych"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:131
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:149
 msgid "Added Occitan translation"
 msgstr "Dodano oksytańskie tłumaczenie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:132
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:150
 msgid "Added Simplified Chinese translation"
 msgstr "Dodano tłumaczanie na chiński uproszczony"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:133
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:151
 msgid "Fixed multiple instance support"
 msgstr "Naprawiono wsparcie dla wielu instancji"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:134
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:152
 msgid "Use GNOME 49 runtime"
 msgstr "Użycie środowiska uruchomieniowego GNOME 49"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:141
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:159
 msgid "Critical bug fix for non-English language users"
 msgstr "Naprawa krytycznego błędu dla użytkowników nieangielskojęzycznych"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:142
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:160
 msgid "Added Dutch translation"
 msgstr "Dodano holenderskie tłumaczenie"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:143
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:161
 msgid "Documentation cleanups"
 msgstr "Porządki w dokumentacji"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:149
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:167
 msgid "Include a notification for first run success"
 msgstr "Dodano powiadomienie przy pierwszym poprawnym uruchomieniu"
 
-#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:154
+#: data/io.github.justinrdonnelly.bouncer.metainfo.xml.in.in:172
 msgid "Initial release"
 msgstr "Wydanie wstępne"
 
@@ -331,11 +387,11 @@ msgstr ""
 "Upewnij się, że firewalld jest zainstalowany, uruchomiony i dostępny z "
 "piaskownicy Flatpak'a. Sprawdź logi po więcej informacji."
 
-#: src/dependencyCheck.js:370
+#: src/dependencyCheck.js:371
 msgid "Can't get firewalld zones"
 msgstr "Nie można wykryć stref firewalld"
 
-#: src/dependencyCheck.js:371
+#: src/dependencyCheck.js:372
 msgid ""
 "Unable to get firewalld zones. Please make sure firewalld permissions are "
 "correct, and are not restricted inside the Flatpak sandbox. Please see logs "
@@ -345,11 +401,11 @@ msgstr ""
 "poprawne i nie są ograniczone w piaskownicy Flatpak'a. Sprawdź logi po "
 "więcej informacji."
 
-#: src/dependencyCheck.js:387
+#: src/dependencyCheck.js:389
 msgid "Can't get firewalld default zone"
 msgstr "Nie można wykryć domyślnej strefy firewalld"
 
-#: src/dependencyCheck.js:388
+#: src/dependencyCheck.js:390
 msgid ""
 "Unable to get firewalld default zone. Please make sure firewalld permissions "
 "are correct, and are not restricted inside the Flatpak sandbox. Please see "
@@ -359,11 +415,11 @@ msgstr ""
 "firewalld są poprawne i nie są ograniczone w piaskownicy Flatpak'a. Zobacz "
 "logi po więcej informacji."
 
-#: src/dependencyCheck.js:418
+#: src/dependencyCheck.js:421
 msgid "Can't find NetworkManager"
 msgstr "Nie można znaleźć NetworkManager'a"
 
-#: src/dependencyCheck.js:419
+#: src/dependencyCheck.js:422
 msgid ""
 "Please make sure NetworkManager is installed, running, and available inside "
 "the Flatpak sandbox. Please see logs for more information."
@@ -371,11 +427,11 @@ msgstr ""
 "Upewnij się, że NetworkManager jest zainstalowany, uruchomiony i dostępny z "
 "piaskownicy Flatpak'a. Sprawdź logi po więcej informacji."
 
-#: src/dependencyCheck.js:477
+#: src/dependencyCheck.js:480
 msgid "Authentication required to change NetworkManager connection zone"
 msgstr "Wymagana autentykacja do zmiany strefy połączenia NetworkManager'a"
 
-#: src/dependencyCheck.js:478
+#: src/dependencyCheck.js:481
 msgid ""
 "You are authorized to change the connection zone in NetworkManager, but will "
 "be required to authenticate. This will work, but may be annoying. Please see "
@@ -385,11 +441,11 @@ msgstr ""
 "to wymagało autentykacji. To zadziała, ale może być denerwujące. Sprawdź "
 "logi po więcej informacji."
 
-#: src/dependencyCheck.js:491
+#: src/dependencyCheck.js:494
 msgid "Not authorized to change NetworkManager connection zone"
 msgstr "Nie masz uprawnień do zmiany strefy połączenia NetworkManager'a"
 
-#: src/dependencyCheck.js:492
+#: src/dependencyCheck.js:495
 msgid ""
 "You are not authorized to change the connection zone in NetworkManager. This "
 "is required for Bouncer to function properly. Please see logs for more "
@@ -399,11 +455,13 @@ msgstr ""
 "wymagane do poprawnego działania Bouncer'a. Sprawdź logi po więcej "
 "informacji."
 
-#: src/dependencyCheck.js:504
-msgid "Unexpected result from NetworkManager GetSettings: "
-msgstr "Niespodziewana odpowiedź od NetworkManager GetSettings: "
+#. Translators: %s is the unexpected permission value returned by NetworkManager.
+#: src/dependencyCheck.js:508
+#, javascript-format
+msgid "Unexpected result from NetworkManager GetSettings: %s"
+msgstr "Niespodziewana odpowiedź od NetworkManager GetSettings: %s"
 
-#: src/dependencyCheck.js:505
+#: src/dependencyCheck.js:509
 msgid ""
 "Unable to determine whether you are authorized to change the connection zone "
 "in NetworkManager. Bouncer may not function properly. Please see logs for "
@@ -417,11 +475,11 @@ msgstr ""
 msgid "Monitor Wi-Fi connections in the background"
 msgstr "Monitoruj połączenia Wi-Fi w tle"
 
-#: src/main.js:132
+#: src/main.js:136
 msgid "Unknown error"
 msgstr "Nieznany błąd"
 
-#: src/main.js:133
+#: src/main.js:137
 msgid ""
 "An unknown error occurred. Bouncer may not function correctly. Please see "
 "logs for more information."
@@ -429,11 +487,11 @@ msgstr ""
 "Wystąpił nieznany błąd. Bouncer może nie działać poprawnie. Sprawdź logi po "
 "więcej informacji."
 
-#: src/main.js:201
+#: src/main.js:209
 msgid "Can't find previously seen connections"
 msgstr "Nie można znaleźć zapamiętanych połączeń"
 
-#: src/main.js:202
+#: src/main.js:210
 msgid ""
 "There was a problem determining which connections have already been seen. "
 "Please see logs for more information."
@@ -441,11 +499,11 @@ msgstr ""
 "Wystąpił problem z ustaleniem które połączenia były już zapamiętane. Sprawdź "
 "logi po więcej informacji."
 
-#: src/main.js:225
+#: src/main.js:235
 msgid "Can't determine network state"
 msgstr "Nie się ustalić stanu sieci"
 
-#: src/main.js:226
+#: src/main.js:236
 msgid ""
 "There was a problem tracking network connection changes. Please see logs for "
 "more information."
@@ -454,7 +512,7 @@ msgstr ""
 "więcej informacji."
 
 #. details
-#: src/main.js:247
+#: src/main.js:258
 msgid ""
 "Bouncer is an application to help you choose the correct firewall zone for "
 "wireless connections. When you connect to a new network, Bouncer will open a "
@@ -470,19 +528,21 @@ msgstr ""
 
 #. Translators: Replace 'translator-credits' with your name/username, and optionally an email or
 #. URL.
-#: src/main.js:259
+#: src/main.js:270
 msgid "translator-credits"
 msgstr "dawkagaming <https://github.com/dawkagaming>"
 
-#: src/main.js:289
-msgid " Bouncer is shutting down. You will need to restart manually."
-msgstr " Bouncer się wyłącza. Będziesz musiał sam uruchomić go ponownie."
+#. Translators: %s is the error message explaining why Bouncer is shutting down.
+#: src/main.js:301
+#, javascript-format
+msgid "%s Bouncer is shutting down. You will need to restart manually."
+msgstr "%s Bouncer się wyłącza. Będziesz musiał sam uruchomić go ponownie."
 
-#: src/main.js:302
+#: src/main.js:315
 msgid "First run setup complete!"
 msgstr "Konfiguracja początkowa ukończona!"
 
-#: src/main.js:303
+#: src/main.js:316
 msgid ""
 "Your system is correctly configured for Bouncer. Bouncer will autostart on "
 "each login and will open when you connect to a new Wi-Fi network."
@@ -491,11 +551,11 @@ msgstr ""
 "automatycznie uruchamiał przy logowaniu i otwierał, gdy podłączysz się do "
 "nowej sieci Wi-Fi."
 
-#: src/main.js:337
+#: src/main.js:350
 msgid "Can't prompt for firewall zone"
 msgstr "Nie można wyświetlić monitu z wyborem strefy"
 
-#: src/main.js:338
+#: src/main.js:351
 msgid ""
 "There was a problem getting information to prompt for the firewall zone. "
 "Please see logs for more information."
@@ -503,24 +563,11 @@ msgstr ""
 "Wystąpił problem z uzyskaniem informacji do wyświetlenia monitu z wyborem "
 "strefy. Sprawdź logi po więcej informacji."
 
-#: src/main.js:494
-msgid "Can't add connection to seen connections"
-msgstr "Nie można dodać połączenia do zapamiętanych"
-
-#: src/main.js:495
-msgid ""
-"There was a problem adding the connection to the list of seen connections. "
-"The firewall zone will not be set for this connection. Please see logs for "
-"more information."
-msgstr ""
-"Wystąpił problem z dodaniem połączenia do zapamiętanych. Strefa nie zostanie "
-"ustawiona dla tego połączenia. Sprawdź logi po więcej informacji."
-
-#: src/main.js:513
+#: src/main.js:501
 msgid "Can't set firewall zone for connection"
 msgstr "Nie można ustawić strefy dla połączenia"
 
-#: src/main.js:514
+#: src/main.js:502
 msgid ""
 "There was a problem setting the firewall zone for the connection. Please see "
 "logs for more information."
@@ -528,11 +575,11 @@ msgstr ""
 "Wystąpił problem z ustawieniem strefy dla połączenia. Sprawdź logi po więcej "
 "informacji."
 
-#: src/main.js:529
+#: src/main.js:517
 msgid "Can't save connection to seen connections"
 msgstr "Nie można zapisać połączenia do zapamiętanych"
 
-#: src/main.js:530
+#: src/main.js:518
 msgid ""
 "The zone has been set for the connection, but there was a problem saving the "
 "updated list of seen connections to disk. Once you restart Bouncer, you will "
@@ -544,41 +591,36 @@ msgstr ""
 "Bouncer'a, zostaniesz ponownie zapytany o wybranie strefy dla tego "
 "połączenia. Sprawdź logi po więcej informacji."
 
-#: src/main.js:540
-msgid "Firewall zone set for connection: "
-msgstr "Strefa ustawiona dla połączenia: "
+#. Translators: %s is the NetworkManager connection name.
+#: src/main.js:529
+#, javascript-format
+msgid "Firewall zone set for connection: %s"
+msgstr "Strefa ustawiona dla połączenia: %s"
 
 #. this is the default zone
-#: src/main.js:542
+#. Translators: %s is the name of the current default firewall zone.
+#: src/main.js:532
+#, javascript-format
 msgid ""
 "Firewall zone for this connection has been set to the default zone "
-"(currently "
+"(currently %s). Whenever you connect to this network in the future, the "
+"firewall zone will automatically be changed to the default zone."
 msgstr ""
 "Strefa dla tego połączenia została ustawiona na domyślną strefę (obecnie "
-
-#: src/main.js:543
-msgid ""
-"). Whenever you connect to this network in the future, the firewall zone "
-"will automatically be changed to the default zone."
-msgstr ""
-"). Jeśli podłączysz się do tej sieci w przyszłości, strefa zapory zostanie "
+"%s). Jeśli podłączysz się do tej sieci w przyszłości, strefa zapory zostanie "
 "automatycznie ustawiona na domyślną strefę."
 
-#: src/main.js:547
-msgid "Firewall zone for this connection has been set to "
-msgstr "Strefa zapory dla tego połączenia została ustawiona na "
-
-#: src/main.js:547
+#. Translators: %1$s is the firewall zone name, used twice in this message.
+#: src/main.js:538
+#, javascript-format
 msgid ""
-". Whenever you connect to this network in the future, the firewall zone will "
-"automatically be changed to "
+"Firewall zone for this connection has been set to %1$s. Whenever you connect "
+"to this network in the future, the firewall zone will automatically be "
+"changed to %1$s."
 msgstr ""
-". Jeśli podłączysz się do tej sieci w przyszłości, strefa zapory zostanie "
-"automatycznie ustawiona na "
-
-#: src/main.js:549
-msgid "."
-msgstr ""
+"Strefa zapory dla tego połączenia została ustawiona na %1$s. Jeśli "
+"podłączysz się do tej sieci w przyszłości, strefa zapory zostanie "
+"automatycznie ustawiona na %1$s."
 
 #: src/networkState.js:137
 msgid "Error determining network state"
@@ -612,44 +654,44 @@ msgstr ""
 msgid "Network"
 msgstr "Sieć"
 
-#: src/ui/chooseZoneBox.ui:49
+#: src/ui/chooseZoneBox.ui:50
 msgid "Default Zone"
 msgstr "Domyślna strefa"
 
-#: src/ui/chooseZoneBox.ui:58 src/ui/networksBox.ui:73
+#: src/ui/chooseZoneBox.ui:59 src/ui/networksBox.ui:73
 msgid "Current Zone"
 msgstr "Aktywna strefa"
 
 #. make the dropdown not span the entire box
-#: src/ui/chooseZoneBox.ui:74
+#: src/ui/chooseZoneBox.ui:75
 msgid "Firewall Zone"
 msgstr "Strefa zapory"
 
-#: src/ui/chooseZoneBox.ui:75
+#: src/ui/chooseZoneBox.ui:76
 msgid "Choose the firewall zone for this network."
 msgstr "Wybierz strefę dla tej sieci."
 
-#: src/ui/chooseZoneBox.ui:78
+#: src/ui/chooseZoneBox.ui:79
 msgid "Zone"
 msgstr "Strefa"
 
-#: src/ui/chooseZoneBox.ui:101 src/ui/moreInfo.ui:15
+#: src/ui/chooseZoneBox.ui:102 src/ui/moreInfo.ui:15
 msgid "More Information"
 msgstr "Więcej informacji"
 
-#: src/ui/chooseZoneBox.ui:102
+#: src/ui/chooseZoneBox.ui:103
 msgid "Get more information."
 msgstr "Zobacz więcej informacji."
 
-#: src/ui/chooseZoneBox.ui:107
+#: src/ui/chooseZoneBox.ui:108
 msgid "Learn More"
 msgstr ""
 
-#: src/ui/chooseZoneBox.ui:116
+#: src/ui/chooseZoneBox.ui:117
 msgid "Skip for Now"
 msgstr ""
 
-#: src/ui/chooseZoneBox.ui:117
+#: src/ui/chooseZoneBox.ui:118
 msgid ""
 "No change will be made. You will see this window again the next time you "
 "connect to this network."
@@ -657,27 +699,27 @@ msgstr ""
 "Nie wybrano żadnych zmian. Zobaczysz to okno ponownie następnym razem, gdy "
 "podłączysz się do tej sieci."
 
-#: src/ui/chooseZoneBox.ui:122
+#: src/ui/chooseZoneBox.ui:123
 msgid "Skip"
 msgstr ""
 
-#: src/ui/chooseZoneBox.ui:131
+#: src/ui/chooseZoneBox.ui:132
 #, fuzzy
 msgid "Choose Zone"
 msgstr "Aktywna strefa"
 
-#: src/ui/chooseZoneBox.ui:132
+#: src/ui/chooseZoneBox.ui:133
 msgid ""
 "The selected firewall zone will be used every time you connect to this "
 "network."
 msgstr ""
 "Wybrana strefa będzie używana zawsze kiedy podłączysz się do tej sieci."
 
-#: src/ui/chooseZoneBox.ui:137
+#: src/ui/chooseZoneBox.ui:138
 msgid "Choose"
 msgstr "Wybierz"
 
-#: src/ui/dashboard.js:45
+#: src/ui/dashboard.js:61
 #, fuzzy
 msgid ""
 "Bouncer could not load your saved networks. Please see the logs for more "
@@ -686,7 +728,7 @@ msgstr ""
 "Wystąpił problem ze śledzeniem zmian połączenia sieciowego. Sprawdź logi po "
 "więcej informacji."
 
-#: src/ui/dashboard.js:47 src/ui/networksBox.ui:143
+#: src/ui/dashboard.js:63 src/ui/networksBox.ui:143
 msgid "Saved Networks Unavailable"
 msgstr ""
 
@@ -704,32 +746,32 @@ msgstr ""
 msgid "Networks"
 msgstr "Sieć"
 
-#: src/ui/dependencyBox.js:61
+#: src/ui/dependencyBox.js:64
 msgid "firewalld Running"
 msgstr "firewalld działa"
 
-#: src/ui/dependencyBox.js:80
+#: src/ui/dependencyBox.js:83
 msgid "NetworkManager Running"
 msgstr "NetworkManager działa"
 
-#: src/ui/dependencyBox.js:99
+#: src/ui/dependencyBox.js:102
 msgid "NetworkManager Permissions"
 msgstr "Uprawnienia NetworkManager'a"
 
-#: src/ui/dependencyBox.js:113
+#: src/ui/dependencyBox.js:116
 msgid "Run on Startup"
 msgstr "Uruchom przy starcie systemu"
 
-#: src/ui/dependencyBox.js:118
+#: src/ui/dependencyBox.js:121
 msgid "Enable"
 msgstr ""
 
-#: src/ui/dependencyBox.js:149
+#: src/ui/dependencyBox.js:162
 msgid "Bouncer is monitoring your Wi-Fi!"
 msgstr "Bouncer monitoruje twoje Wi-Fi!"
 
 #. We're not monitoring. Show the correct text.
-#: src/ui/dependencyBox.js:153 src/ui/dependencyBox.ui:64
+#: src/ui/dependencyBox.js:166 src/ui/dependencyBox.ui:64
 msgid "Once everything is ready, click to begin using Bouncer."
 msgstr "Kiedy wszystko będzie gotowe, kliknij żeby zacząć używać Bouncer'a."
 
@@ -758,20 +800,20 @@ msgstr "NetworkManager działa"
 msgid "Monitor"
 msgstr "Monitoruj"
 
-#: src/ui/dependencyItem.js:104 src/ui/dependencyItem.js:113
+#: src/ui/dependencyItem.js:111 src/ui/dependencyItem.js:120
 #: src/ui/dependencyItem.ui:23
 msgid "Unknown"
 msgstr ""
 
-#: src/ui/dependencyItem.js:106
+#: src/ui/dependencyItem.js:113
 msgid "Ready"
 msgstr ""
 
-#: src/ui/dependencyItem.js:108
+#: src/ui/dependencyItem.js:115
 msgid "Suboptimal"
 msgstr ""
 
-#: src/ui/dependencyItem.js:110
+#: src/ui/dependencyItem.js:117
 msgid "Not Ready"
 msgstr ""
 
@@ -822,44 +864,44 @@ msgstr ""
 "\n"
 "Możesz przeczytać więcej o Bouncer'ze <a href=\"%4$s\">tutaj</a>."
 
-#: src/ui/networksBox.js:263
+#: src/ui/networksBox.js:256
 #, fuzzy
 msgid "Firewall zone information could not be loaded."
 msgstr "Strefa zapory dla tego połączenia została ustawiona na "
 
-#: src/ui/networksBox.js:326
+#: src/ui/networksBox.js:321
 msgid "Zone could not be changed"
 msgstr ""
 
 #. Translators: %s is the name of a firewall zone.
-#: src/ui/networksBox.js:347
+#: src/ui/networksBox.js:342
 #, javascript-format
 msgid "Zone changed to %s"
 msgstr ""
 
-#: src/ui/networksBox.js:348 src/ui/networksBox.js:405
+#: src/ui/networksBox.js:343 src/ui/networksBox.js:400
 msgid "_Undo"
 msgstr ""
 
-#: src/ui/networksBox.js:371
+#: src/ui/networksBox.js:366
 msgid "Unable to undo because the zone changed again"
 msgstr ""
 
-#: src/ui/networksBox.js:380
+#: src/ui/networksBox.js:375
 msgid "Zone change could not be undone"
 msgstr ""
 
-#: src/ui/networksBox.js:398
+#: src/ui/networksBox.js:393
 msgid "Network could not be forgotten"
 msgstr ""
 
 #. Translators: %s is the NetworkManager connection name.
-#: src/ui/networksBox.js:404
+#: src/ui/networksBox.js:399
 #, javascript-format
 msgid "Network forgotten: %s"
 msgstr ""
 
-#: src/ui/networksBox.js:421
+#: src/ui/networksBox.js:416
 msgid "Network could not be restored"
 msgstr ""
 
@@ -931,6 +973,17 @@ msgid ""
 msgstr ""
 "Wystąpił problem ze śledzeniem zmian połączenia sieciowego. Sprawdź logi po "
 "więcej informacji."
+
+#~ msgid "Can't add connection to seen connections"
+#~ msgstr "Nie można dodać połączenia do zapamiętanych"
+
+#~ msgid ""
+#~ "There was a problem adding the connection to the list of seen "
+#~ "connections. The firewall zone will not be set for this connection. "
+#~ "Please see logs for more information."
+#~ msgstr ""
+#~ "Wystąpił problem z dodaniem połączenia do zapamiętanych. Strefa nie "
+#~ "zostanie ustawiona dla tego połączenia. Sprawdź logi po więcej informacji."
 
 #~ msgid "Help"
 #~ msgstr "Pomoc"
