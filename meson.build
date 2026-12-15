@@ -1,6 +1,6 @@
 project(
   'bouncer',
-  version: '51.0.0',
+  version: '51.1.0',
   meson_version: '>= 1.12.0',
   default_options: [ 'warning_level=2', 'werror=false', ],
 )
